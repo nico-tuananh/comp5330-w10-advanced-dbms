@@ -1,8 +1,11 @@
 # COMP5330 Week 10: Parallel, distributed and NoSQL systems
 
-**Team:** Nguyen Lam Tung, Jiayi Feng, Vu Huyen Tram and Phan Nguyen Tuan Anh. Lab design: Phan Nguyen Tuan Anh and Nguyen Lam Tung.
+**Team:** Nguyen Lam Tung, Jiayi Feng, Vu Huyen Tram, Phan Nguyen Tuan Anh and Pham Van Thanh.
 
-A small parcel marketplace is about to have a very busy sale. Follow its data across four pretend nodes, decide which rows travel, find triangles, and investigate stale reads. The final challenge asks you to design for a Vietnamese marketplace.
+- Lecture slides and presentation: Nguyen Lam Tung, Jiayi Feng and Vu Huyen Tram.
+- Lab materials and presentation: Phan Nguyen Tuan Anh and Pham Van Thanh.
+
+A small parcel marketplace is about to have a very busy sale, and you are helping its data find a home. You will follow orders across four simulated nodes, decide which rows should travel, find triangles and investigate stale reads before designing for a Vietnamese marketplace.
 
 ## What is here
 
@@ -10,20 +13,19 @@ A small parcel marketplace is about to have a very busy sale. Follow its data ac
 - `starter/lab.py`: functions to complete.
 - [answers.md](answers.md): your space for predictions and explanations.
 - `tests/test_lab.py`: offline feedback, including edge cases.
-- [Lecture slides](context/slides.pdf): the slides used in this lab.
 - [solutions/KEY.md](solutions/KEY.md) and `solutions/lab.py`: reference answers to use after trying the exercises.
 
 ## Quick start
 
-Requires Python 3.9 or later, with no packages, servers, internet or data download. Open a terminal in the repository root, the folder containing this README. On Windows, `py` may replace `python3` in every command.
+You need Python 3.9 or later and a terminal opened in the repository root, the folder containing this README. The exercises use the standard library and run offline, so there are no packages, servers or datasets to download. On Windows, you can use `py` in place of `python3` in every command.
 
 ```bash
 python3 --version
 python3 -m unittest discover -s tests -v
 ```
 
-Tests initially report `NotImplementedError`. Complete one task at a time and rerun them. To try the reference demonstration, use `python3 solutions/lab.py`. The tests check the starter by default. To check the solution, set `LAB_SOLUTION=1` for the command on macOS/Linux, or use `$env:LAB_SOLUTION='1'` in PowerShell and run the command. Afterwards remove the variable with `unset LAB_SOLUTION` or `Remove-Item Env:LAB_SOLUTION`.
+The tests initially report `NotImplementedError`, so complete one task at a time and rerun them to see your progress. The tests check the starter by default, and you can try the reference demonstration with `python3 solutions/lab.py`. To check the solution, set `LAB_SOLUTION=1` for the command on macOS/Linux, or use `$env:LAB_SOLUTION='1'` in PowerShell and run the command. Afterwards remove the variable with `unset LAB_SOLUTION` or `Remove-Item Env:LAB_SOLUTION`.
 
 ## Scope and attribution
 
-Exercises follow the supplied Week 10 slide deck, especially slides 8–10, 13–21 and 26–34. Data is invented for teaching. The nodes, network cost and replica timeline are simulations. They do not benchmark a database or reproduce a particular product's consistency guarantees. Python code and examples were created for this lab. The Vietnam context and its source are linked in the handout.
+The exercises follow the supplied Week 10 slides, especially slides 8-10, 13-21 and 26-34. We created the data and Python examples for this lab, and the simulated nodes, network costs and replica timeline give you a way to reason through the concepts. Real database performance and consistency guarantees depend on the system and its configuration. The handout links to the source for the Vietnam context.
