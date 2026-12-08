@@ -2,45 +2,45 @@
 
 **Name(s):**
 
-Use this file to record your predictions before running the code, then explain what you found and show your calculations and assumptions. You can complete `starter/lab.py` alongside it.
+Write predictions before running each exercise, then connect your observations to the workload and assumptions.
 
-## Problem 1: Split the parcels
+## Problem 1: Open the marketplace warehouse
 
-- Predicted buckets for round robin, hash and range:
-- Nodes searched for ID 104 and for IDs 200-299:
-- Scan completion times and the slowest node effect:
-- Throughput, latency and examples of both kinds of parallelism:
+- Predicted and observed province totals:
+- Catalog, table format, files, engine and shared infrastructure:
+- Metadata, snapshot and thread setting:
 
-## Problem 2: Who pays for the taxi?
+## Problem 2: Find a hot partition
 
-- Predicted join and semijoin results, and how they differ:
-- Broadcast and reshuffle calculations:
-- Co-partitioned and already replicated cases:
-- When semijoins help, when they add overhead and why the final join is needed:
-- Bottom-up and top-down sweeps:
+- Predicted and observed counts and skew ratio:
+- Hot partition and parallel scan:
+- Alternative key, salting and report trade-offs:
+- Replica placement, storage and update costs:
 
-## Problem 3: Close the triangle
+## Problem 3: Follow the query across exchanges
 
-- Predicted output and count of intermediate R join S tuples:
-- Why the intermediate matters and how candidate intersections help:
+- Predicted results, observed results and unmatched order:
+- Broadcast and shuffle join operators:
+- Partial and final aggregation and exchange:
+- Network calculations and assumptions:
+- Semijoin and tree versus triangle:
 
-## Problem 4: A document, a graph and a delayed message
+## Problem 4: Measure with care
 
-- Benefit and cost of embedding, and a store model for traversals:
-- Two-hop result and why it is distinct:
-- Replica readings and delivery assumption:
-- CAP choices during a partition:
-- ACID consistency and a stock integrity rule:
+- One-thread and four-thread medians, observed ratio and explanation:
+- Latency, throughput and speedup:
+- Three cluster-level metrics and why they matter:
+- Fair experiment, straggler and skew diagnosis:
 
-## Problem 5: Vietnam sale-day challenge
+## Problem 5: A MongoDB catalogue for sale day
 
-- Partition key, hot-province strategy and report trade-off:
-- Directory join, network estimate and impact of growth or frequent changes:
-- Catalogue model and stock reservation choice, including user-visible costs:
-- One test or measurement for each choice, and an assumption that could change the design:
+- Reservations and final stock:
+- Embedding benefit and cost:
+- Replica set, shard key, read/write concerns and partition trade-offs:
+- Stock and browsing requirements, limitations, failure tests and measurements:
 
 ## Exit ticket
 
-- Why move keys before rows?
-- How do sharding and replication differ?
-- What does a stale read reveal about replica timing?
+- Iceberg metadata:
+- Aggregation exchange:
+- Atomic stock update:

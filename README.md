@@ -5,27 +5,41 @@
 - Lecture slides and presentation: Nguyen Lam Tung, Jiayi Feng and Vu Huyen Tram.
 - Lab materials and presentation: Phan Nguyen Tuan Anh and Pham Van Thanh.
 
-A small parcel marketplace is about to have a very busy sale, and you are helping its data find a home. You will follow orders across four simulated nodes, decide which rows should travel, find triangles and investigate stale reads before designing for a Vietnamese marketplace.
+A marketplace is preparing for a busy sale. In this lab, you will create an Apache Iceberg table, examine its partitioned files, run SQL with DuckDB, inspect Spark's physical plans and try document operations in MongoDB. Along the way, you will use measurements and the workload to explain your design choices.
 
-## What is here
+## Materials
 
-- [HANDOUT.md](HANDOUT.md): student tasks, setup and submission.
-- `starter/lab.py`: functions to complete.
-- [answers.md](answers.md): your space for predictions and explanations.
-- `tests/test_lab.py`: offline feedback, including edge cases.
-- [solutions/KEY.md](solutions/KEY.md) and `solutions/lab.py`: reference answers to use after trying the exercises.
+- [HANDOUT.md](HANDOUT.md) contains the activities, timing and submission instructions.
+- `starter/problem1.py` through `starter/problem5.py` contain one activity per file.
+- [answers.md](answers.md) is a place to record your predictions and explanations.
+- `tests/test_lab.py` checks the code against the example data and real local services.
+- `requirements.txt` lists the Python dependencies.
 
-## Quick start
+## Before the lab
 
-You need Python 3.9 or later and a terminal opened in the repository root, the folder containing this README. The exercises use the standard library and run offline, so there are no packages, servers or datasets to download. On Windows, you can use `py` in place of `python3` in every command.
+Allow time before class for downloads. You need Python 3.10-3.13, Java 17 or 21, Docker with a running Docker daemon, internet access for installation and enough free disk space for PySpark and MongoDB images. PySpark is a large download. Docker Desktop is one option for running MongoDB, and a local MongoDB 8.0 server is also suitable.
+
+From the repository root, create and activate a virtual environment, then install the dependencies:
 
 ```bash
-python3 --version
-python3 -m unittest discover -s tests -v
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+java -version
 ```
 
-The tests initially report `NotImplementedError`, so complete one task at a time and rerun them to see your progress. The tests check the starter by default, and you can try the reference demonstration with `python3 solutions/lab.py`. To check the solution, set `LAB_SOLUTION=1` for the command on macOS/Linux, or use `$env:LAB_SOLUTION='1'` in PowerShell and run the command. Afterwards remove the variable with `unset LAB_SOLUTION` or `Remove-Item Env:LAB_SOLUTION`.
+In PowerShell, activate with `.venv\Scripts\Activate.ps1` instead. Start a disposable MongoDB server bound to your own machine:
 
-## Scope and attribution
+```bash
+docker run -d --name comp5330-mongo -p 127.0.0.1:27017:27017 mongo:8.0
+```
 
-The exercises follow the supplied Week 10 slides, especially slides 8-10, 13-21 and 26-34. We created the data and Python examples for this lab, and the simulated nodes, network costs and replica timeline give you a way to reason through the concepts. Real database performance and consistency guarantees depend on the system and its configuration. The handout links to the source for the Vietnam context.
+Wait for it to start, then run the tests with `python -m unittest discover -s tests -v`. Starter functions intentionally raise `NotImplementedError` until you complete them. Tests also require the running MongoDB server. See the handout for individual commands and troubleshooting. When you are finished, `docker stop comp5330-mongo` stops the container, and `docker rm comp5330-mongo` removes it and its data.
+
+The catalog and data files are created under `.lab_data/` and reused between runs. The MongoDB example resets only two named sample documents in the `comp5330_lab.products` collection on each run. Use the dedicated lab server, since this is an unauthenticated local learning setup.
+
+## What the environment represents
+
+DuckDB is an embedded analytical engine, and Iceberg is a table format with metadata and data files. The local SQL catalog and storage do not form a distributed cluster. Spark runs in `local[2]` mode on one computer, so its physical plans expose real exchange and join operators but do not measure traffic between machines. The standalone MongoDB server supports the document exercises, while replication, sharding and network partitions are discussed as designs rather than tested on that server.
+
+See the [DuckDB documentation](https://duckdb.org/docs/stable/), [Apache Iceberg documentation](https://iceberg.apache.org/), [Spark SQL performance guide](https://spark.apache.org/docs/4.0.1/sql-performance-tuning.html), and [MongoDB documentation](https://www.mongodb.com/docs/manual/) for the tools behind the activities.
