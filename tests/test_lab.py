@@ -1,57 +1,82 @@
-import importlib.util
+"""Run with LAB_SOLUTION=1 to check the optional reference implementations."""
+from concurrent.futures import ThreadPoolExecutor
+import importlib
 import os
 from pathlib import Path
+import sys
 import unittest
+import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
-path = ROOT / ("solutions" if os.environ.get("LAB_SOLUTION") == "1" else "starter") / "lab.py"
-spec = importlib.util.spec_from_file_location("lab", path)
-lab = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(lab)
+sys.path.insert(0, str(ROOT / ('solutions' if os.environ.get('LAB_SOLUTION') == '1' else 'starter')))
+p1, p2, p3, p4, p5 = (importlib.import_module(f'problem{i}') for i in range(1, 6))
+
+
+class IcebergTests(unittest.TestCase):
+    def test_real_table_and_aggregation(self):
+        table = p1.initialize()
+        self.assertEqual(len(table.scan().to_arrow()), 6)
+        self.assertEqual(p1.province_totals(table.scan().to_arrow()), [('Da Nang', 60), ('Ha Noi', 100), ('Hue', 50)])
 
 
 class PartitionTests(unittest.TestCase):
-    def test_conventions(self):
-        ids = [101, 102, 103, 104, 105, 205]
-        self.assertEqual(lab.partition(ids, "round_robin"), [[101, 105], [102, 205], [103], [104]])
-        self.assertEqual(lab.partition(ids, "hash"), [[101, 105, 205], [102], [103], [104]])
-        self.assertEqual(lab.partition(ids, "range"), [[101, 102, 103, 104, 105], [205], [], []])
-
-    def test_range_limits_and_bad_scheme(self):
-        self.assertEqual(lab.partition([100, 199, 200, 499], "range"), [[100, 199], [200], [], [499]])
-        with self.assertRaises(ValueError): lab.partition([500], "range")
-        with self.assertRaises(ValueError): lab.partition([101], "unknown")
+    def test_counts_and_skew(self):
+        table = p1.initialize()
+        self.assertEqual(p2.partition_counts(table), {'Ha Noi': 4, 'Hue': 1, 'Da Nang': 1})
+        self.assertEqual(p2.skew_ratio({'a': 4, 'b': 1, 'c': 1}), 2)
+        self.assertEqual(p2.skew_ratio({}), 0)
+        self.assertEqual(p2.skew_ratio({'a': 0}), 0)
 
 
-class JoinTests(unittest.TestCase):
-    def test_duplicate_keys_and_unmatched(self):
-        orders = [(1, 10), (2, 20), (3, 99), (1, 10)]
-        shops = [(10, "Hue"), (10, "Ha Noi"), (20, "Da Nang")]
-        self.assertEqual(lab.join_pairs(orders, shops), [(1, 10, "Ha Noi"), (1, 10, "Ha Noi"), (1, 10, "Hue"), (1, 10, "Hue"), (2, 20, "Da Nang")])
-        self.assertEqual(lab.semijoin_orders(orders, shops), [(1, 10), (2, 20), (1, 10)])
-
-    def test_empty(self):
-        self.assertEqual(lab.join_pairs([(1, 1)], []), [])
-        self.assertEqual(lab.semijoin_orders([(1, 1)], []), [])
-
-
-class TriangleTests(unittest.TestCase):
-    def test_against_brute_force(self):
-        r = {(1, 2), (1, 3), (2, 2)}
-        s = {(2, 4), (3, 5), (2, 5)}
-        t = {(4, 1), (5, 2)}
-        expected = sorted((a, b, c) for a, b in r for x, c in s for y, z in t if b == x and c == y and a == z)
-        self.assertEqual(lab.triangles(r, s, t), expected)
-
-    def test_no_match(self):
-        self.assertEqual(lab.triangles({(1, 2)}, {(2, 3)}, {(4, 1)}), [])
+class SparkTests(unittest.TestCase):
+    def test_both_plans_and_results(self):
+        spark = p3.session()
+        spark.sparkContext.setLogLevel('ERROR')
+        try:
+            broadcast, shuffle = p3.build_queries(spark)
+            expected = [('Ha Noi', 50), ('Hue', 40)]
+            for query in (broadcast, shuffle):
+                self.assertEqual(sorted((r['province'], r['total']) for r in query.collect()), expected)
+            self.assertIn('BroadcastHashJoin', broadcast._jdf.queryExecution().executedPlan().toString())
+            plan = shuffle._jdf.queryExecution().executedPlan().toString()
+            self.assertIn('SortMergeJoin', plan)
+            self.assertIn('Exchange', plan)
+            self.assertIn('HashAggregate', plan)
+        finally:
+            spark.stop()
 
 
-class GraphTests(unittest.TestCase):
-    def test_dedup_and_cycle(self):
-        graph = {"An": ["Binh", "Chi"], "Binh": ["Dung"], "Chi": ["Dung", "An"]}
-        self.assertEqual(lab.two_hops(graph, "An"), ["Dung"])
-        self.assertEqual(lab.two_hops(graph, "missing"), [])
+class MeasurementTests(unittest.TestCase):
+    def test_measurement_and_validation(self):
+        elapsed, groups = p4.measure(1, rows=1000, repetitions=2)
+        self.assertGreaterEqual(elapsed, 0)
+        self.assertEqual(groups, 100)
+        with self.assertRaises(ValueError):
+            p4.measure(0)
 
 
-if __name__ == "__main__": unittest.main()
+class MongoTests(unittest.TestCase):
+    def test_query_and_guarded_updates(self):
+        from pymongo import MongoClient
+        uri = os.environ.get('MONGO_URI', 'mongodb://localhost:27017/')
+        with MongoClient(uri, serverSelectionTimeoutMS=5000) as client:
+            name = 'comp5330_test_' + uuid.uuid4().hex
+            collection = client[name].products
+            try:
+                p5.seed(collection)
+                self.assertEqual([d['_id'] for d in p5.available_products(collection, 'Ha Noi')], ['tea'])
+                self.assertEqual(p5.available_products(collection, 'Hue'), [])
+                self.assertEqual([p5.reserve_one(collection, 'tea') for _ in range(3)], [True, True, False])
+                self.assertFalse(p5.reserve_one(collection, 'missing'))
+                self.assertEqual(collection.find_one({'_id': 'tea'})['product']['stock'], 0)
+                p5.seed(collection)
+                with ThreadPoolExecutor(max_workers=5) as pool:
+                    outcomes = list(pool.map(lambda _: p5.reserve_one(collection, 'tea'), range(10)))
+                self.assertEqual(sum(outcomes), 2)
+                self.assertEqual(collection.find_one({'_id': 'tea'})['product']['stock'], 0)
+            finally:
+                client.drop_database(name)
+
+
+if __name__ == '__main__':
+    unittest.main()

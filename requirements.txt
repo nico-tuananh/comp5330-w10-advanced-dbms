@@ -1,0 +1,4 @@
+duckdb==1.4.3
+pyiceberg[sql-sqlite,pyarrow]==0.10.0
+pyspark==4.0.1
+pymongo==4.15.5
