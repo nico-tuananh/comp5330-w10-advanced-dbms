@@ -2,63 +2,53 @@
 
 ## Technical introduction
 
-Use `lab_slides.pptx` as a standalone guide to practical system implementation. Read the speaker notes for detailed framework instructions, prerequisite checks, small independent sample datasets, native commands and expected observations. The five technical areas are:
+The standalone PowerPoint explains system deployment, architecture, data distribution, distributed query processing, measurement and NoSQL trade-offs. Use its speaker notes for detailed framework prerequisites, native commands, verification and cleanup. Docker/Citus and multi-node Spark/MongoDB deployment need approved infrastructure; they are not prerequisites for the notebooks. The slides and notebooks have different teaching purposes.
 
-- System initialization: deployment environment, database architecture, Docker, catalog and engine setup.
-- Data distribution: partition specifications, storage pruning, distributed SQL shards and replication.
-- Query processing: local/global aggregation, Spark execution plans, broadcast, repartition, semijoin and join order.
-- System evaluation: workload latency and throughput, speedup, scale-up, resource utilization, shuffle and skew.
-- NoSQL tools and trade-offs: native access patterns, MongoDB setup, guarded updates, replica sets and consistency.
+## Runnable examples (suggested 120 minutes, excluding initial package download)
 
-Framework walkthroughs may be explained without deployment or demonstrated on approved infrastructure. The slides provide a practical implementation reference independent of the example code.
+Open the Getting Started notebook in a fresh Colab CPU runtime. Run the setup cell before class, then run the notebook in order. It uses real PyIceberg and DuckDB locally; Spark runs in local mode on the hosted JVM when available. MongoDB-style operations use mongomock by default; real Atlas is optional and requires approved access. Use the alternative explicitly labeled local SQL/model tasks if Spark cannot initialize. Predict each result before execution, compare configurations, and discuss which observations are real engine output, mock behavior, modeled estimates or actual local timings.
 
-## Runnable examples
-
-Open `getting_started/sale_day_demo.ipynb` in a CPU Colab session. Select Runtime > Run all; all 15 code cells are complete. Predict the output before changing a parameter. Compare data placement, local SQL results, estimated transfer costs and scaling, actual local task timings, and replica behaviors. Record which results are measured, calculated or simulated. A separate optional DuckDB experiment runs only when the package is already available.
-
-Suggested example session: 15 minutes configuration; 25 minutes distribution; 35 minutes query processing; 20 minutes metrics; 20 minutes NoSQL; 5 minutes discussion. This 120-minute allocation applies to the examples, not to the technical presentation; instructors can select experiments or assign additional examples outside class.
+| Topic | Suggested minutes | Main activity |
+|---|---:|---|
+| System initialization | 15 | Catalog, Iceberg table, embedded SQL connection, Spark session |
+| Data distribution | 25 | Iceberg file layout and pruning; Spark execution partitions; logical replication |
+| Query processing | 35 | Spark plans, partial/global SQL, broadcast, shuffle, semijoin and cyclic joins |
+| Metrics | 20 | Native DuckDB thread measurements; modeled communication and scaling |
+| NoSQL | 20 | MongoDB API exercises, data model choices and CAP policy simulation |
+| Discussion | 5 | Interpret real versus modeled results |
 
 ## Homework (100 marks)
 
-Open `homework/sale_day_homework.ipynb` independently. Complete configuration, TODO functions, SQL statements, plots and written design explanations. The setup and data are included. Do not install or deploy any external service for the assignment.
+Open the homework notebook independently. Run its provided setup and generated fixture (seed 73). Complete native framework configuration, SQL/queries, TODO functions, plots and written reasoning. Submit the completed `.ipynb` with names, output and evidence. No external service or credentials required. If Spark is unavailable, show the setup failure and complete the equivalent DuckDB/logical-placement path. Do not award or deduct marks based on access to a cluster, optional Atlas or absolute runtime speed.
 
-| Area | Marks | Evidence |
-|---|---:|---|
-| System configuration | 15 | Valid configuration, placement and architecture reasoning |
-| Data distribution | 20 | Partition implementation, reconstruction, plots, skew and replica checks |
-| Query processing | 30 | Local and global SQL, join strategies, correctness and cost analysis |
-| Metrics design | 20 | Transparent model, units, scaling results and justified recommendation |
-| NoSQL trade-offs | 15 | Model selection, guarded write syntax, replica policy and explanation |
+### Detailed grading rubric
 
-Assertions provide formative correctness checks, not complete grading. Evaluate the code, recorded outputs, assumptions and explanations. Submit the completed notebook with name(s), outputs and plots. Report modeled quantities as estimates, not measured distributed performance.
-
-## Detailed grading rubric (instructor)
-
-Award marks per criterion, not per passing assertion. Full marks require correct evidence and a clear explanation. Award proportional partial credit for a correct approach with minor mistakes or incomplete evidence; award zero for absent or fundamentally incorrect work. Equivalent correct implementations are accepted. Do not deduct for slow runtimes or lack of a physical cluster.
+Full credit requires correct implementation, observations and justification. Award proportional partial credit for sound approaches with incomplete evidence or minor errors. Assertions are formative and not exhaustive. Accept equivalent correct implementations that respect the workload and constraints.
 
 | Problem | Criterion | Marks | Full-credit evidence |
 |---|---|---:|---|
-| 1 | Configuration and validation | 6 | Valid worker count/strategy; all rows assigned exactly once; reported placement. |
-| 1 | Architecture reasoning | 5 | Coordinator, worker, storage; shared-memory/disk/nothing distinguished and simulation boundary stated. |
-| 1 | Design justification | 4 | Configuration choice connects to a specific workload and trade-off. |
-| 2 | Round-robin implementation | 5 | Correct distribution, balanced counts and lossless reconstruction. |
-| 2 | Replica placement | 5 | Two distinct nodes per partition; verifies all single-node failures; explains storage overhead. |
-| 2 | Comparison and skew | 6 | Three strategies, accurate skew calculations and labeled plot; interprets key and workload effects. |
-| 2 | Fragmentation and pruning | 4 | Horizontal and vertical reconstruction; correct explanation of pruning. |
-| 3 | Distributed aggregation | 8 | Local SQL plus global SQL; correct totals against baseline. |
-| 3 | Broadcast join | 7 | Correct per-partition join, merge and transfer cost. |
-| 3 | Repartition join | 7 | Both inputs partitioned by key, correct result and movement cost. |
-| 3 | Evaluation and explanation | 8 | Tests a second worker count; discusses larger shop relation, semijoin, co-location and tree/cyclic queries. |
-| 4 | Cost-model implementation | 8 | Latency, throughput, bytes and skew use stated assumptions and units; checks pass. |
-| 4 | Scaling analysis | 6 | Strong scaling and scale-up tables/plots, speedup and efficiency correct. |
-| 4 | Recommendation and limitations | 6 | Strategy comparison, justified design, two real cluster metrics and distinction between modeled and measured results. |
-| 5 | Tool selection | 5 | Four workload-to-model choices with access patterns and trade-offs. |
-| 5 | Guarded update | 4 | Valid MongoDB update syntax and explanation of single-document atomicity. |
-| 5 | Replica policy and reasoning | 6 | Correct isolated read behavior; explains stale reads, coordination and oversell risk. |
+| 1 | Catalog and table configuration | 6 | Correct local SQLite catalog, namespace, schema, identity partition and append; snapshot verified. |
+| 1 | Query engine and validation | 5 | DuckDB query over Iceberg scan matches independent totals; metadata observed. |
+| 1 | Architecture and justification | 4 | Valid logical worker count, explains catalog/storage/engine and local vs distributed environment. |
+| 2 | Iceberg bucket configuration | 6 | Four buckets on order_id; same input, correct file-layout comparison and reconstruction. |
+| 2 | Execution placement and skew | 6 | Actual Spark partition counts or documented modeled alternative, labeled comparison and locality discussion. |
+| 2 | File pruning | 4 | Filtered result verified, candidate files before/after reported, storage vs execution partitioning distinguished. |
+| 2 | Replica placement | 4 | Two distinct nodes per partition, all single-node failures checked, overhead explained. |
+| 3 | Partial/global SQL | 8 | Correct local aggregation and global merge, verified against centralized DuckDB SQL. |
+| 3 | Broadcast join | 7 | Native Spark broadcast plan or equivalent fallback, correct result and modeled cost. |
+| 3 | Repartition join | 7 | Native Spark MERGE plan or equivalent fallback, correct result and modeled cost. |
+| 3 | Evaluation and explanation | 8 | Semijoin (or fallback explanation), second partition count, larger shop relation, co-location and exchange trade-offs. |
+| 4 | Native benchmark | 6 | Fixed workload, warmup, repeated fetched results, equal output, median latency/speedup/efficiency/throughput. |
+| 4 | Cost model | 6 | Correct compute and transfer assumptions, units, bytes, skew and throughput. |
+| 4 | Scaling analysis | 5 | Strong scaling and scale-up tables/plots across strategies and worker counts. |
+| 4 | Recommendation | 3 | Justified configuration, two real cluster metrics and limitations. |
+| 5 | Model/tool choices | 5 | Four workloads, native query examples, appropriate access patterns and trade-offs. |
+| 5 | MongoDB-style operations | 5 | Correct nested query and guarded single update, expected mock test outcomes, no unsupported server claims. |
+| 5 | Replica policy | 5 | Correct isolated read behavior; explains stale reads, oversell, coordination and mock limitations. |
 | | Total | **100** | |
 
-For each problem, check outputs and reasoning in addition to assertions. A centralized shortcut does not earn distributed-algorithm marks even if the output matches. A sensible alternative design can earn full credit if it meets the stated constraints and is justified. No framework deployment is needed for assessment.
+A centralized shortcut does not earn distributed execution marks solely because its final answer is correct. A genuine setup limitation is not grounds for a lower score if the fallback tasks are complete and correctly identified. Optional real Atlas work earns no additional marks by itself.
 
-## Framework walkthrough prerequisites
+## Troubleshooting and safety
 
-The presentation includes a complete three-node Citus Compose example, MongoDB shard-key configuration, and standalone Redis, Cassandra, Neo4j and Bigtable walkthroughs with commands and verification checks. These are instructor/reference material for appropriately provisioned environments. Verify platform compatibility, access, image versions, secrets, service readiness and cleanup before demonstrating. Use isolated disposable data. No framework walkthrough is a prerequisite for the notebook examples or homework.
+Use a fresh runtime; verify package versions and Java 17 or 21 before Spark. If the notebook is disconnected, rerun setup and regenerate local storage. Spark local mode is not a managed multi-node cluster. If Java/Spark cannot run, use the provided fallback; if core packages fail to install, retry in a fresh internet-enabled runtime or ask the teaching team for a prepared environment. Do not weaken database network rules to make Atlas connect. Never expose credentials or use a production dataset. All distributed transfer and fault policies remain models unless explicitly measured on actual approved infrastructure.

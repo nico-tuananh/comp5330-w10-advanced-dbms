@@ -1,28 +1,43 @@
 # COMP5330 Week 10 — Parallel and distributed DBMS / NoSQL
 
-This repository contains three complementary **independent** learning resources. They address the same subject area, but have different purposes. No notebook execution is required to understand or use the technical presentation; no slide deck is needed to run the notebooks.
+Three complementary, independent learning resources. The technical presentation explains real system implementation. The notebooks are self-contained examples and assessment; neither relies on the slides or a slide-to-cell mapping.
 
 | Resource | Purpose | Environment |
 |---|---|---|
-| [lab_slides.pptx](lab_slides.pptx) | Technical and practical introduction: architectures, deployment, configuration, native queries, measurement and database trade-offs. Includes framework commands, prerequisites, expected observations and detailed speaker notes. | Read the slides anywhere; execute framework walkthroughs only on suitably provisioned, approved infrastructure. |
-| [Getting Started](getting_started/sale_day_demo.ipynb) | Fifteen complete runnable examples exploring data placement, query processing, metrics and consistency. Change parameters and interpret results. | Google Colab CPU; no additional installation, server or credentials required. |
-| [Homework](homework/sale_day_homework.ipynb) | Independent exercises: system configuration, SQL, distribution algorithms, evaluation metrics and NoSQL design. | Google Colab CPU; self-contained data and starter code. |
+| [Lab slides](lab_slides.pptx) | Standalone technical introduction, deployment, configuration, native APIs, metrics and trade-offs. Includes Docker, Citus, Spark, Iceberg, DuckDB, MongoDB/Atlas, Redis, Cassandra, Neo4j and Bigtable. Read speaker notes for full walkthroughs. | Suitable approved infrastructure only if executing framework deployment examples. |
+| [Getting Started](getting_started/sale_day_demo.ipynb) | Fifteen runnable code cells, including setup; real Iceberg storage, DuckDB queries and timing, local Spark plans, modeled distributed behavior and MongoDB-style operations. | Colab CPU runtime, automated package downloads. |
+| [Homework](homework/sale_day_homework.ipynb) | Independent system configuration, partition specifications, native queries, metrics and design tasks; different fixed seed. | Colab CPU runtime, automated package downloads. |
 
-## Open in Google Colab
+## Open in Colab
 
-- [Open Getting Started in Colab](https://colab.research.google.com/github/nico-tuananh/comp5330-w10-advanced-dbms/blob/docs/sale-day-lab-slides/getting_started/sale_day_demo.ipynb)
-- [Open Homework in Colab](https://colab.research.google.com/github/nico-tuananh/comp5330-w10-advanced-dbms/blob/docs/sale-day-lab-slides/homework/sale_day_homework.ipynb)
+- [Getting Started](https://colab.research.google.com/github/nico-tuananh/comp5330-w10-advanced-dbms/blob/docs/sale-day-lab-slides/getting_started/sale_day_demo.ipynb)
+- [Homework](https://colab.research.google.com/github/nico-tuananh/comp5330-w10-advanced-dbms/blob/docs/sale-day-lab-slides/homework/sale_day_homework.ipynb)
 
-These links use the course branch. If the repository is private, authorize GitHub access in Colab if available; otherwise download the individual `.ipynb` file and use File > Upload notebook. The slides are a separate technical reference and do not require Colab.
+If GitHub authentication is unavailable, download the individual notebook and choose File > Upload notebook in [Colab](https://colab.research.google.com/). Use a fresh CPU runtime, save a copy, connect, run the setup cell, then run the remaining cells in order. Package downloads happen on Google's hosted machine, not on the laptop. Spark is a large download; complete setup before teaching or starting the assignment. Internet access and sufficient hosted disk/RAM are required; GPU is not needed.
 
-## Run the examples
+## Dependencies and technical boundaries
 
-Open [Google Colab](https://colab.research.google.com/) and use File > Upload notebook to open the supplied `.ipynb` file, or open it from GitHub if your account has access. Select a CPU runtime, connect, then run all cells in Getting Started. Save your own copy before making changes. No GPU, Docker, Java, Spark installation or database account is required. DuckDB timing runs only if DuckDB is already installed.
+| Tool | Use | Connection |
+|---|---|---|
+| DuckDB 1.4.3 | Real embedded SQL engine and thread benchmarking | None |
+| PyIceberg 0.10.0 (`sql-sqlite`, `pyarrow` extras) | Real table format, local catalog, snapshots and partition metadata | None |
+| PySpark 4.0.1 | Real local Spark repartition, joins, aggregation, physical plans | Local JVM; Java 17/21; no cluster |
+| PyMongo 4.15.5 + mongomock 4.3.0 | MongoDB-style API exercises against a mock collection | None by default |
+| Atlas (optional demo only) | Real MongoDB server, with instructor-approved assigned sandbox | TLS, scoped user, approved egress and Colab secrets |
+| Python/Pandas/Matplotlib | Data generation, logical placement, cost models, plots and CAP policies | None |
 
-## Complete the homework
+The setup cell installs pinned packages; if imports fail because a conflicting version is already loaded, restart the runtime and rerun setup. Spark is preferred; if Java or installation/startup fails, record the error and use the explicitly labeled DuckDB/logical-placement alternative. Set `ENABLE_SPARK=False` to avoid retrying on an unsupported runtime. Do not launch distributed worker services in managed Colab. Local Spark exchanges are genuine operators but are not a cross-machine benchmark. Iceberg stores files locally, not across nodes. Network bytes, replication and CAP policies are models. Mongomock does not demonstrate MongoDB server guarantees. No Docker, database server or cloud account is required for assessment.
 
-Open the homework notebook separately, save a copy, complete the TODOs and written answers, execute the notebook and submit the `.ipynb` with outputs. Initial TODO failures are intentional. Homework uses a different fixed random seed to encourage independent reasoning. See [HANDOUT.md](HANDOUT.md) for submission and assessment guidance.
+Atlas is opt-in: obtain an approved sandbox and a database-scoped user, allow only approved egress, create Colab secrets `MONGO_URI` and `MONGO_DB`, then set `USE_ATLAS=True` in the demo. Never paste or print credentials; do not allow all IPs. The demo uses a unique disposable collection and removes only that collection. If unavailable, keep the default mock. Save notebooks with outputs outside ephemeral runtime storage.
 
-## Technical boundaries
+## Submission
 
-The notebooks use local SQL and modeled logical workers, transfers and replica policies; they do not deploy a distributed cluster or measure cross-machine traffic. Real framework setup, native APIs and operational checks are taught in the presentation: Docker, Iceberg, Spark, PostgreSQL/Citus, DuckDB, MongoDB/Atlas and other NoSQL systems. The slides include independent sample inputs and detailed speaker notes. Framework walkthroughs are not mandatory software dependencies for the notebooks. Follow institutional security and resource policies when running any service; never publish secrets or expose unauthenticated databases.
+Open Homework separately, complete TODOs and written answers, execute all cells, include observed output/physical plans (or documented fallback), plots, assumptions and your name(s). See [HANDOUT.md](HANDOUT.md) for the 100-mark rubric. Initial TODO failures are intentional.
+
+## Technical documentation
+
+- [PyIceberg API](https://py.iceberg.apache.org/api/)
+- [DuckDB Python API](https://duckdb.org/docs/stable/clients/python/overview)
+- [PySpark 4.0.1 installation](https://spark.apache.org/docs/4.0.1/api/python/getting_started/install.html) and [SQL performance tuning](https://spark.apache.org/docs/4.0.1/sql-performance-tuning.html)
+- [Atlas driver connection](https://www.mongodb.com/docs/atlas/driver-connection/) and [mongomock limitations](https://pypi.org/project/mongomock/)
+- [Colab FAQ](https://research.google.com/colaboratory/faq.html)
