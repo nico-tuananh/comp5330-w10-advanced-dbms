@@ -8,6 +8,13 @@ This repository contains three complementary **independent** learning resources.
 | [Getting Started](getting_started/sale_day_demo.ipynb) | Fifteen complete runnable examples exploring data placement, query processing, metrics and consistency. Change parameters and interpret results. | Google Colab CPU; no additional installation, server or credentials required. |
 | [Homework](homework/sale_day_homework.ipynb) | Independent exercises: system configuration, SQL, distribution algorithms, evaluation metrics and NoSQL design. | Google Colab CPU; self-contained data and starter code. |
 
+## Open in Google Colab
+
+- [Open Getting Started in Colab](https://colab.research.google.com/github/nico-tuananh/comp5330-w10-advanced-dbms/blob/docs/sale-day-lab-slides/getting_started/sale_day_demo.ipynb)
+- [Open Homework in Colab](https://colab.research.google.com/github/nico-tuananh/comp5330-w10-advanced-dbms/blob/docs/sale-day-lab-slides/homework/sale_day_homework.ipynb)
+
+These links use the course branch. If the repository is private, authorize GitHub access in Colab if available; otherwise download the individual `.ipynb` file and use File > Upload notebook. The slides are a separate technical reference and do not require Colab.
+
 ## Run the examples
 
 Open [Google Colab](https://colab.research.google.com/) and use File > Upload notebook to open the supplied `.ipynb` file, or open it from GitHub if your account has access. Select a CPU runtime, connect, then run all cells in Getting Started. Save your own copy before making changes. No GPU, Docker, Java, Spark installation or database account is required. DuckDB timing runs only if DuckDB is already installed.
