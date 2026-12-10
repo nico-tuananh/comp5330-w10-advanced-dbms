@@ -15,7 +15,7 @@ This lab has three resources. The slides introduce the systems and how they are 
 
 If you cannot authenticate with GitHub, download the notebook and choose File > Upload notebook in [Colab](https://colab.research.google.com/). Start a fresh CPU runtime, save a copy and connect. Run the setup cell first, followed by the remaining cells in order.
 
-The packages download to Google's hosted machine, not your laptop. Spark is a large download, so allow time for setup before class or before starting the assignment. You will need internet access and enough disk space and memory on the hosted runtime. A GPU is not required.
+The packages download to Google's hosted machine. Spark is a large download, so allow time for setup before class or before starting the assignment. You will need internet access and enough disk space and memory on the hosted runtime. A GPU is not required.
 
 ## Dependencies and what they demonstrate
 
@@ -23,14 +23,14 @@ The packages download to Google's hosted machine, not your laptop. Spark is a la
 |---|---|---|
 | DuckDB 1.4.3 | Embedded SQL queries and thread benchmarking | None |
 | PyIceberg 0.10.0 (`sql-sqlite`, `pyarrow` extras) | Table format, local catalog, snapshots and partition metadata | None |
-| PySpark 4.0.1 | Local repartitioning, joins, aggregation and physical plans | Local JVM with Java 17 or 21; no cluster |
+| PySpark 4.0.1 | Local repartitioning, joins, aggregation and physical plans | Local JVM with Java 17 or 21 |
 | PyMongo 4.15.5 + mongomock 4.3.0 | MongoDB-style API exercises against a mock collection | None by default |
 | Atlas (optional demo only) | A MongoDB server in an instructor-approved sandbox | TLS, a scoped user, approved egress and Colab secrets |
 | Python, Pandas and Matplotlib | Data generation, logical placement, cost models, plots and CAP policies | None |
 
 The setup cell installs pinned package versions. If an import fails because a conflicting version is already loaded, restart the runtime and run setup again. Spark is preferred, but if Java or Spark cannot be installed or started, record the error and use the labeled DuckDB and logical-placement alternative. Set `ENABLE_SPARK=False` to avoid retrying on an unsupported runtime. Do not launch distributed worker services in managed Colab.
 
-Keep the scope of the examples in mind when interpreting results. Spark runs locally, so its exchanges are real operators but do not measure traffic between machines. Iceberg also stores its files locally. Network bytes, replication and CAP policies are modeled, and mongomock does not establish MongoDB server guarantees. The assessment does not require Docker, a database server or a cloud account.
+Spark runs locally, and its exchanges show execution on one host. Iceberg also stores its files locally. The examples model network bytes, replication and CAP policies; mongomock provides a test double for MongoDB-style operations. The assessment does not require Docker, a database server or a cloud account.
 
 The Atlas demo is optional. If you have an approved sandbox and database-scoped user, allow only approved egress, create the Colab secrets `MONGO_URI` and `MONGO_DB`, and set `USE_ATLAS=True` in the demo. Never paste or print credentials or allow all IPs. The demo creates a unique disposable collection and removes only that collection. If Atlas is unavailable, use the default mock. Save your notebooks and outputs outside the temporary runtime storage.
 
