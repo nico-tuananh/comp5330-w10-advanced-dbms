@@ -10,8 +10,8 @@ Three complementary, independent learning resources. The technical presentation 
 
 ## Open in Colab
 
-- [Getting Started](https://colab.research.google.com/github/nico-tuananh/comp5330-w10-advanced-dbms/blob/docs/sale-day-lab-slides/getting_started/sale_day_demo.ipynb)
-- [Homework](https://colab.research.google.com/github/nico-tuananh/comp5330-w10-advanced-dbms/blob/docs/sale-day-lab-slides/homework/sale_day_homework.ipynb)
+- [Getting Started](https://colab.research.google.com/github/nico-tuananh/comp5330-w10-advanced-dbms/blob/main/getting_started/sale_day_demo.ipynb)
+- [Homework](https://colab.research.google.com/github/nico-tuananh/comp5330-w10-advanced-dbms/blob/main/homework/sale_day_homework.ipynb)
 
 If GitHub authentication is unavailable, download the individual notebook and choose File > Upload notebook in [Colab](https://colab.research.google.com/). Use a fresh CPU runtime, save a copy, connect, run the setup cell, then run the remaining cells in order. Package downloads happen on Google's hosted machine, not on the laptop. Spark is a large download; complete setup before teaching or starting the assignment. Internet access and sufficient hosted disk/RAM are required; GPU is not needed.
 
