@@ -2,7 +2,7 @@
 
 ## Technical introduction
 
-The slides introduce system deployment, architecture, data distribution, distributed query processing, measurement and NoSQL trade-offs. The speaker notes include prerequisites, commands, verification steps and cleanup. Running the Docker/Citus or multi-node Spark/MongoDB examples requires approved infrastructure, but none of these deployments is needed for the notebooks.
+The slides accompany the demo and homework, introducing the concepts as students encounter them in the notebooks. The [presentation script](lab_presentation_script.md) provides suggested narration and cues for switching to each notebook.
 
 ## Runnable examples (suggested 120 minutes, excluding initial package download)
 

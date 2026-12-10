@@ -1,10 +1,10 @@
 # COMP5330 Week 10: Parallel and distributed DBMS / NoSQL
 
-This lab has three resources. The slides introduce the systems and how they are deployed. The two notebooks are self-contained: one provides examples to work through in class, and the other contains the homework. You can use the notebooks without following the slides cell by cell.
+This lab has three resources. The slides guide the in-class demo and introduce the homework. The two notebooks are self-contained: one provides examples to work through in class, and the other contains the homework. You can use the notebooks without following the slides cell by cell.
 
 | Resource | Purpose | Environment |
 |---|---|---|
-| [Lab slides](lab_slides.pptx) | An introduction to deployment, configuration, native APIs, metrics and trade-offs. The slides cover Docker, Citus, Spark, Iceberg, DuckDB, MongoDB/Atlas, Redis, Cassandra, Neo4j and Bigtable. The speaker notes contain the full walkthroughs. | Use approved infrastructure if you run the deployment examples. |
+| [Lab slides](lab_slides.pptx) | Prompts and explanations for the demo and homework. Use the [presentation script](lab_presentation_script.md) for narration and notebook handoffs. | Present alongside the Colab notebooks. |
 | [Starter notebook](starter/sale_day_demo.ipynb) | Fifteen runnable code cells, including setup. These cover Iceberg storage, DuckDB queries and timings, local Spark plans, models of distributed behavior and MongoDB-style operations. | Colab CPU runtime; packages are downloaded during setup. |
 | [Homework](starter/sale_day_homework.ipynb) | Independent exercises on system configuration, partitioning, queries, metrics and design, using a different fixed seed. | Colab CPU runtime; packages are downloaded during setup. |
 
