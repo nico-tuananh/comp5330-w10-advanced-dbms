@@ -2,11 +2,13 @@
 
 ## Technical introduction
 
-The standalone PowerPoint explains system deployment, architecture, data distribution, distributed query processing, measurement and NoSQL trade-offs. Use its speaker notes for detailed framework prerequisites, native commands, verification and cleanup. Docker/Citus and multi-node Spark/MongoDB deployment need approved infrastructure; they are not prerequisites for the notebooks. The slides and notebooks have different teaching purposes.
+The slides introduce system deployment, architecture, data distribution, distributed query processing, measurement and NoSQL trade-offs. The speaker notes include prerequisites, commands, verification steps and cleanup. Running the Docker/Citus or multi-node Spark/MongoDB examples requires approved infrastructure, but none of these deployments is needed for the notebooks.
 
 ## Runnable examples (suggested 120 minutes, excluding initial package download)
 
-Open the Getting Started notebook in a fresh Colab CPU runtime. Run the setup cell before class, then run the notebook in order. It uses real PyIceberg and DuckDB locally; Spark runs in local mode on the hosted JVM when available. MongoDB-style operations use mongomock by default; real Atlas is optional and requires approved access. Use the alternative explicitly labeled local SQL/model tasks if Spark cannot initialize. Predict each result before execution, compare configurations, and discuss which observations are real engine output, mock behavior, modeled estimates or actual local timings.
+Open the starter notebook in a fresh Colab CPU runtime. Run the setup cell before class, then work through the remaining cells in order. PyIceberg and DuckDB run locally, as does Spark when it is available. MongoDB-style operations use mongomock by default; Atlas is optional and requires approved access. If Spark cannot start, use the labeled local SQL and modeling alternatives.
+
+Before running each example, predict the result and compare configurations. Discuss which observations come from an engine or a local timing, and which come from a mock or a model.
 
 | Topic | Suggested minutes | Main activity |
 |---|---:|---|
@@ -19,11 +21,13 @@ Open the Getting Started notebook in a fresh Colab CPU runtime. Run the setup ce
 
 ## Homework (100 marks)
 
-Open the homework notebook independently. Run its provided setup and generated fixture (seed 73). Complete native framework configuration, SQL/queries, TODO functions, plots and written reasoning. Submit the completed `.ipynb` with names, output and evidence. No external service or credentials required. If Spark is unavailable, show the setup failure and complete the equivalent DuckDB/logical-placement path. Do not award or deduct marks based on access to a cluster, optional Atlas or absolute runtime speed.
+Open the homework notebook separately and run its setup and generated fixture (seed 73). Complete the configuration, queries, TODO functions, plots and written answers. Submit the completed `.ipynb` with your names, outputs and supporting evidence. You do not need an external service or credentials.
+
+If Spark is unavailable, show the setup failure and complete the equivalent DuckDB and logical-placement tasks. Marks should not depend on access to a cluster or Atlas, or on absolute runtime speed.
 
 ### Detailed grading rubric
 
-Full credit requires correct implementation, observations and justification. Award proportional partial credit for sound approaches with incomplete evidence or minor errors. Assertions are formative and not exhaustive. Accept equivalent correct implementations that respect the workload and constraints.
+Full credit requires a correct implementation, observations and justification. Award partial credit for sound approaches with incomplete evidence or minor errors. The assertions provide guidance but do not cover every case, so accept equivalent correct implementations that meet the workload and constraints.
 
 | Problem | Criterion | Marks | Full-credit evidence |
 |---|---|---:|---|
@@ -51,4 +55,6 @@ A centralized shortcut does not earn distributed execution marks solely because 
 
 ## Troubleshooting and safety
 
-Use a fresh runtime; verify package versions and Java 17 or 21 before Spark. If the notebook is disconnected, rerun setup and regenerate local storage. Spark local mode is not a managed multi-node cluster. If Java/Spark cannot run, use the provided fallback; if core packages fail to install, retry in a fresh internet-enabled runtime or ask the teaching team for a prepared environment. Do not weaken database network rules to make Atlas connect. Never expose credentials or use a production dataset. All distributed transfer and fault policies remain models unless explicitly measured on actual approved infrastructure.
+Use a fresh runtime and check the package versions and Java version (17 or 21) before starting Spark. If the notebook disconnects, rerun setup to regenerate local storage. Spark local mode runs on one host.
+
+If Java or Spark cannot run, use the provided fallback. If the core packages fail to install, try a fresh runtime with internet access or ask the teaching team for a prepared environment. Do not weaken database network rules to connect to Atlas, expose credentials or use production data. Treat distributed transfer and fault policies as models unless you measure them on approved infrastructure.
