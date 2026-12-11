@@ -1,13 +1,13 @@
 # Week 10 lab handout
 
-This lab follows a sale-day marketplace through storage, data distribution, query processing, performance and NoSQL design. Use the [demo notebook](starter/sale_day_demo.ipynb) during the walkthrough and complete the [homework notebook](starter/sale_day_homework.ipynb) separately. The [presentation script](presentation/lab_presentation_script.md) follows the demo and introduces each homework problem.
+This lab follows a sale-day marketplace through storage, data distribution, query processing, performance and NoSQL design. Follow the lab walkthrough using ***COMP5330_Team10_Wk10_Lab_Slides.pdf*** and complete the homework separately.
 
 ## Get started
 
-1. Open the [demo in Colab](https://colab.research.google.com/github/nico-tuananh/comp5330-w10-advanced-dbms/blob/main/starter/sale_day_demo.ipynb), save your own copy and connect to a fresh CPU runtime. If the link requires GitHub access you do not have, download the notebook and use **File > Upload notebook** in Colab.
+1. Open the demo in Google Colab as directed by the teaching team, save your own copy and connect to a fresh CPU runtime.
 2. Run the setup cell first. It downloads pinned packages and checks whether local Spark starts; the Spark download can take several minutes. Internet access, storage and memory are needed for setup.
 3. Run the remaining cells in order. The demo creates 1,200 orders and 12 shops with seed 42. Predict results, examine the output and compare the approaches.
-4. Open the [homework in Colab](https://colab.research.google.com/github/nico-tuananh/comp5330-w10-advanced-dbms/blob/main/starter/sale_day_homework.ipynb) separately, save a copy and run both provided setup cells. The homework creates its own fixture with seed 73. Complete its TODOs and written answers; initial TODO failures are expected.
+4. Open the homework separately in Colab as directed by the teaching team, save a copy and run both provided setup cells. The homework creates its own fixture with seed 73. Complete its TODOs and written answers; initial TODO failures are expected.
 
 Spark is preferred for the physical-plan exercises. If installation or startup fails, retain the error in your submission, set `ENABLE_SPARK=False` before rerunning setup if necessary, and complete the labeled DuckDB and logical-placement alternatives. The fallback has equal credit when it is complete and clearly identified. Core package installation still requires an internet-enabled runtime; if it fails, try a fresh runtime or ask the teaching team for a prepared environment.
 
