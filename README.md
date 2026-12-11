@@ -4,7 +4,7 @@ This lab has three resources. The slides guide the in-class demo and introduce t
 
 | Resource | Purpose | Environment |
 |---|---|---|
-| [Lab slides](lab_slides.pptx) | Prompts and explanations for the demo and homework. Use the [presentation script](lab_presentation_script.md) for narration and notebook handoffs. | Present alongside the Colab notebooks. |
+| [Presentation materials](presentation/) | Prompts and explanations for the demo and homework. Use the [presentation script](presentation/lab_presentation_script.md) for narration and notebook handoffs. | Present alongside the Colab notebooks. |
 | [Starter notebook](starter/sale_day_demo.ipynb) | Fifteen runnable code cells, including setup. These cover Iceberg storage, DuckDB queries and timings, local Spark plans, models of distributed behavior and MongoDB-style operations. | Colab CPU runtime; packages are downloaded during setup. |
 | [Homework](starter/sale_day_homework.ipynb) | Independent exercises on system configuration, partitioning, queries, metrics and design, using a different fixed seed. | Colab CPU runtime; packages are downloaded during setup. |
 
