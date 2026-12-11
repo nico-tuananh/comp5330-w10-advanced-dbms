@@ -1,19 +1,21 @@
 # COMP5330 Week 10: Parallel and distributed DBMS / NoSQL
 
-This lab has three resources. The slides guide the in-class demo and introduce the homework. The two notebooks are self-contained: one provides examples to work through in class, and the other contains the homework. You can use the notebooks without following the slides cell by cell.
+The lab follows a sale-day marketplace through data distribution, query processing, performance measurement and NoSQL design. The demo and homework notebooks are self-contained; use the handout for activity guidance and the grading rubric.
 
 | Resource | Purpose | Environment |
 |---|---|---|
-| [Presentation materials](presentation/) | Prompts and explanations for the demo and homework. Use the [presentation script](presentation/lab_presentation_script.md) for narration and notebook handoffs. | Present alongside the Colab notebooks. |
+| [Presentation materials](presentation/) | Lecture and lab slides, available in PDF and PowerPoint formats. | Use alongside the lab notebooks. |
+| [Lab handout](HANDOUT.md) | Setup instructions, demo guide, homework requirements and the 100-mark rubric. | Read alongside the notebooks. |
 | [Starter notebook](starter/sale_day_demo.ipynb) | Fifteen runnable code cells, including setup. These cover Iceberg storage, DuckDB queries and timings, local Spark plans, models of distributed behavior and MongoDB-style operations. | Colab CPU runtime; packages are downloaded during setup. |
 | [Homework](starter/sale_day_homework.ipynb) | Independent exercises on system configuration, partitioning, queries, metrics and design, using a different fixed seed. | Colab CPU runtime; packages are downloaded during setup. |
+| [Worked solutions](solutions/sale_day_homework_solutions.ipynb) | Completed code, saved example outputs and explanations for the five homework problems. | Open in Colab or a compatible notebook environment. |
 
 ## Open in Colab
 
 - [Starter notebook](https://colab.research.google.com/github/nico-tuananh/comp5330-w10-advanced-dbms/blob/main/starter/sale_day_demo.ipynb)
 - [Homework](https://colab.research.google.com/github/nico-tuananh/comp5330-w10-advanced-dbms/blob/main/starter/sale_day_homework.ipynb)
 
-If you cannot authenticate with GitHub, download the notebook and choose File > Upload notebook in [Colab](https://colab.research.google.com/). Start a fresh CPU runtime, save a copy and connect. Run the setup cell first, followed by the remaining cells in order.
+If you cannot authenticate with GitHub, download the notebook and choose File > Upload notebook in [Colab](https://colab.research.google.com/). Start a fresh CPU runtime, save a copy and connect. Run the setup cells first, followed by the remaining cells in order. The homework notebook has two provided setup cells and uses its own fixture.
 
 The packages download to Google's hosted machine. Spark is a large download, so allow time for setup before class or before starting the assignment. You will need internet access and enough disk space and memory on the hosted runtime. A GPU is not required.
 
@@ -36,7 +38,7 @@ The Atlas demo is optional. If you have an approved sandbox and database-scoped 
 
 ## Submission
 
-Open the homework notebook separately and complete the TODOs and written answers. Run all cells, then submit the notebook with your name or names, outputs, physical plans or documented fallback, plots and assumptions. The [handout](HANDOUT.md) contains the 100-mark rubric. The TODOs are expected to fail until you complete them.
+Open the homework notebook separately and complete the TODOs and written answers. Run all cells, then submit the notebook with your name or names, outputs, physical plans or documented fallback, plots and assumptions. The [handout](HANDOUT.md) contains the 100-mark rubric. The TODOs are expected to fail until you complete them. The worked solutions provide example answers; recorded timings and other runtime-dependent results will vary.
 
 ## Technical documentation
 
